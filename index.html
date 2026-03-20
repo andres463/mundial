@@ -8,158 +8,459 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <!-- Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Tipografias (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body {
-            background: linear-gradient(135deg, #1a472a 0%, #0a2a1a 100%);
-            min-height: 100vh;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        :root {
+            --ink: #eaf2ee;
+            --muted: rgba(234, 242, 238, 0.72);
+            --bg-0: #070b0a;
+            --bg-1: #071c14;
+            --bg-2: #0f3c2a;
+            --gold: #ffd36b;
+            --gold-2: #ffb84a;
+            --edge: rgba(255, 255, 255, 0.12);
+            --edge-2: rgba(255, 255, 255, 0.18);
+            --shadow: 0 24px 70px rgba(0,0,0,0.55);
+            --shadow-soft: 0 14px 40px rgba(0,0,0,0.35);
+            --radius-xl: 26px;
+            --radius-lg: 18px;
         }
-        .card-equipo {
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            cursor: pointer;
-            border-left: 5px solid #ffd700;
-            border-radius: 15px;
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            color: var(--ink);
+            min-height: 100vh;
+            font-family: "Manrope", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+            background:
+                radial-gradient(1200px 600px at 8% 6%, rgba(255, 211, 107, 0.16), rgba(255, 211, 107, 0) 60%),
+                radial-gradient(900px 600px at 92% 20%, rgba(32, 201, 151, 0.16), rgba(32, 201, 151, 0) 60%),
+                radial-gradient(900px 600px at 50% 110%, rgba(23, 162, 184, 0.12), rgba(23, 162, 184, 0) 60%),
+                linear-gradient(135deg, var(--bg-2), var(--bg-1) 45%, var(--bg-0));
+            overflow-x: hidden;
+        }
+
+        /* Subtle grid overlay (SVG data URI) */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0.14;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cpath d='M0 24H120M0 60H120M0 96H120M24 0V120M60 0V120M96 0V120' stroke='white' stroke-opacity='0.28' stroke-width='1'/%3E%3C/svg%3E");
+            mix-blend-mode: overlay;
+        }
+
+        .page {
+            position: relative;
+        }
+
+        .container {
+            max-width: 1180px;
+        }
+
+        .brandbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px 8px 0;
+        }
+
+        .brand {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--ink);
+            text-decoration: none;
+            user-select: none;
+        }
+
+        .brand .mark {
+            width: 40px;
+            height: 40px;
+            border-radius: 14px;
+            background:
+                radial-gradient(14px 14px at 30% 30%, rgba(255, 211, 107, 0.65), rgba(255, 211, 107, 0) 60%),
+                linear-gradient(135deg, rgba(255, 211, 107, 0.25), rgba(32, 201, 151, 0.20));
+            border: 1px solid rgba(255, 211, 107, 0.32);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.35);
+            display: grid;
+            place-items: center;
+        }
+
+        .brand .mark i {
+            color: var(--gold);
+        }
+
+        .brand .word {
+            line-height: 1.05;
+        }
+
+        .brand .word strong {
+            font-family: "Fraunces", ui-serif, Georgia, serif;
+            font-size: 18px;
+            letter-spacing: 0.2px;
+            display: block;
+        }
+
+        .brand .word small {
+            display: block;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .top-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 999px;
+            border: 1px solid var(--edge);
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(10px);
+            color: var(--muted);
+            box-shadow: 0 10px 26px rgba(0,0,0,0.25);
+            white-space: nowrap;
+        }
+
+        .glass {
+            background: rgba(0, 0, 0, 0.46);
+            border: 1px solid var(--edge);
+            backdrop-filter: blur(12px);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .hero {
+            position: relative;
+            border-radius: var(--radius-xl);
+            padding: 28px;
             overflow: hidden;
         }
-        .card-equipo:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: -2px;
+            background: radial-gradient(900px 350px at 30% 0%, rgba(255, 211, 107, 0.22), rgba(255, 211, 107, 0) 55%);
+            pointer-events: none;
         }
+
+        .hero h1 {
+            font-family: "Fraunces", ui-serif, Georgia, serif;
+            letter-spacing: 0.2px;
+            text-shadow: 0 16px 60px rgba(0,0,0,0.55);
+        }
+
+        .hero .subtitle {
+            color: var(--muted);
+        }
+
+        .hero .accent {
+            color: var(--gold);
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 18px;
+        }
+
+        .stats-card {
+            border-radius: var(--radius-lg);
+            padding: 14px 14px;
+            border: 1px solid var(--edge);
+            background: rgba(255,255,255,0.06);
+            transition: transform 240ms ease, background 240ms ease, border-color 240ms ease;
+        }
+
+        .stats-card:hover {
+            transform: translateY(-4px);
+            background: rgba(255,255,255,0.10);
+            border-color: var(--edge-2);
+        }
+
+        .stats-card i {
+            color: var(--gold);
+        }
+
+        .filters {
+            position: sticky;
+            top: 14px;
+            z-index: 20;
+            border-radius: var(--radius-xl);
+            padding: 14px 16px;
+        }
+
+        .filters h4 {
+            font-family: "Fraunces", ui-serif, Georgia, serif;
+            letter-spacing: 0.2px;
+            margin: 0;
+        }
+
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+        }
+
+        .chip-btn {
+            appearance: none;
+            border: 1px solid var(--edge);
+            background: rgba(0,0,0,0.25);
+            color: var(--ink);
+            border-radius: 999px;
+            padding: 9px 14px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+            transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+            box-shadow: 0 10px 26px rgba(0,0,0,0.18);
+        }
+
+        .chip-btn:hover {
+            transform: translateY(-2px);
+            border-color: rgba(255, 211, 107, 0.35);
+            background: rgba(0,0,0,0.34);
+        }
+
+        .chip-btn.is-active {
+            background: rgba(255, 211, 107, 0.16);
+            border-color: rgba(255, 211, 107, 0.55);
+            box-shadow: 0 18px 40px rgba(0,0,0,0.28);
+        }
+
+        .chip-btn .count {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            min-width: 22px;
+            height: 22px;
+            padding: 0 7px;
+            border-radius: 999px;
+            margin-left: 8px;
+            border: 1px solid var(--edge);
+            color: var(--muted);
+            font-size: 12px;
+            font-weight: 800;
+        }
+
+        /* Group colors (badges + filter glow) */
         .grupo-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
             font-size: 0.9rem;
-            padding: 6px 14px;
-            border-radius: 25px;
-            font-weight: 600;
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-weight: 800;
+            letter-spacing: 0.2px;
+            border: 1px solid rgba(255,255,255,0.12);
         }
-        .grupo-A { background: linear-gradient(135deg, #dc3545, #c82333); color: white; }
-        .grupo-B { background: linear-gradient(135deg, #fd7e14, #e46c0e); color: white; }
-        .grupo-C { background: linear-gradient(135deg, #ffc107, #e0a800); color: black; }
-        .grupo-D { background: linear-gradient(135deg, #28a745, #1e7e34); color: white; }
-        .grupo-E { background: linear-gradient(135deg, #17a2b8, #117a8b); color: white; }
-        .grupo-F { background: linear-gradient(135deg, #6f42c1, #5a32a3); color: white; }
-        .grupo-G { background: linear-gradient(135deg, #e83e8c, #c2185b); color: white; }
-        .grupo-H { background: linear-gradient(135deg, #20c997, #1aa179); color: white; }
-        .hero-section {
-            background: rgba(0,0,0,0.65);
-            backdrop-filter: blur(5px);
-            padding: 2rem;
-            border-radius: 25px;
-            margin-bottom: 2rem;
-            border: 1px solid rgba(255,215,0,0.3);
+        .grupo-A { background: linear-gradient(135deg, rgba(220,53,69,0.92), rgba(200,35,51,0.85)); color: #fff; }
+        .grupo-B { background: linear-gradient(135deg, rgba(253,126,20,0.92), rgba(228,108,14,0.85)); color: #fff; }
+        .grupo-C { background: linear-gradient(135deg, rgba(255,193,7,0.95), rgba(224,168,0,0.88)); color: #1c1506; }
+        .grupo-D { background: linear-gradient(135deg, rgba(40,167,69,0.92), rgba(30,126,52,0.85)); color: #fff; }
+        .grupo-E { background: linear-gradient(135deg, rgba(23,162,184,0.92), rgba(17,122,139,0.85)); color: #fff; }
+        .grupo-F { background: linear-gradient(135deg, rgba(111,66,193,0.92), rgba(90,50,163,0.85)); color: #fff; }
+        .grupo-G { background: linear-gradient(135deg, rgba(232,62,140,0.92), rgba(194,24,91,0.85)); color: #fff; }
+        .grupo-H { background: linear-gradient(135deg, rgba(32,201,151,0.92), rgba(26,161,121,0.85)); color: #fff; }
+
+        .teams-grid {
+            margin-top: 16px;
         }
+
+        .team-card {
+            height: 100%;
+            border-radius: 22px;
+            border: 1px solid transparent;
+            overflow: hidden;
+            cursor: default;
+            background:
+                linear-gradient(rgba(10, 12, 12, 0.78), rgba(10, 12, 12, 0.78)) padding-box,
+                linear-gradient(135deg, rgba(255, 211, 107, 0.48), rgba(32, 201, 151, 0.30), rgba(23, 162, 184, 0.22)) border-box;
+            box-shadow: 0 18px 50px rgba(0,0,0,0.40);
+            transition: transform 220ms ease, box-shadow 220ms ease, filter 220ms ease;
+            will-change: transform;
+            position: relative;
+            animation: enter 520ms ease both;
+            animation-delay: calc(var(--i, 0) * 26ms);
+        }
+
+        .team-card::before {
+            content: "";
+            position: absolute;
+            inset: -1px;
+            background: radial-gradient(560px 180px at 20% 0%, rgba(255, 211, 107, 0.22), rgba(255, 211, 107, 0) 55%);
+            opacity: 0.9;
+            pointer-events: none;
+        }
+
+        .team-card:hover {
+            transform: translateY(-7px);
+            box-shadow: var(--shadow);
+            filter: saturate(1.08);
+        }
+
+        .team-title {
+            font-weight: 800;
+            letter-spacing: 0.15px;
+            line-height: 1.08;
+        }
+
+        .meta {
+            color: var(--muted);
+            font-size: 12px;
+        }
+
         .loading {
             display: none;
-            text-align: center;
-            padding: 3rem;
+            padding: 16px 0 10px;
         }
+
+        .skeleton {
+            border-radius: 22px;
+            border: 1px solid var(--edge);
+            background: rgba(255,255,255,0.05);
+            overflow: hidden;
+            position: relative;
+            height: 170px;
+            box-shadow: 0 14px 40px rgba(0,0,0,0.25);
+        }
+
+        .skeleton::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            transform: translateX(-120%);
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.10) 35%, rgba(255,255,255,0) 70%);
+            animation: shimmer 1.2s ease-in-out infinite;
+        }
+
         .footer {
-            background: rgba(0,0,0,0.85);
-            margin-top: 3rem;
-            padding: 1.5rem;
-            color: white;
+            margin-top: 34px;
+            padding: 22px 12px 30px;
+            color: rgba(234, 242, 238, 0.82);
             text-align: center;
         }
-        .btn-filtro {
-            border-radius: 30px;
-            padding: 8px 20px;
-            margin: 5px;
-            font-weight: 600;
-            transition: all 0.3s ease;
+
+        .footer .panel {
+            display: inline-block;
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px solid var(--edge);
+            background: rgba(0,0,0,0.35);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 16px 50px rgba(0,0,0,0.28);
         }
-        .btn-filtro.active {
-            background: #ffd700;
-            color: #1a472a;
-            border-color: #ffd700;
-            transform: scale(1.05);
+
+        @keyframes shimmer {
+            0% { transform: translateX(-120%); }
+            100% { transform: translateX(120%); }
         }
-        .btn-filtro:hover {
-            transform: translateY(-2px);
+
+        @keyframes enter {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-        .stats-card {
-            background: rgba(255,255,255,0.1);
-            border-radius: 15px;
-            padding: 15px;
-            transition: all 0.3s ease;
+
+        @media (max-width: 992px) {
+            .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .filters { position: static; }
         }
-        .stats-card:hover {
-            background: rgba(255,255,255,0.2);
-            transform: scale(1.05);
-        }
-        .worldcup-title {
-            text-shadow: 3px 3px 6px rgba(0,0,0,0.5);
+
+        @media (prefers-reduced-motion: reduce) {
+            * { scroll-behavior: auto !important; }
+            .team-card, .skeleton::after { animation: none !important; }
+            .team-card, .stats-card, .chip-btn { transition: none !important; }
         }
     </style>
 </head>
 <body>
 
-<div class="container py-4">
-    <!-- Hero Section - Contexto del Mundial -->
-    <div class="hero-section text-white text-center">
-        <h1 class="display-3 fw-bold worldcup-title">
-            <i class="fas fa-trophy me-3 text-warning"></i>Mundial 2026
-        </h1>
-        <p class="lead fs-4">🇺🇸 🇲🇽 🇨🇦 <strong>Estados Unidos · México · Canadá</strong> 🇨🇦 🇲🇽 🇺🇸</p>
-        <p class="mt-3">La Copa Mundial de la FIFA 2026 será la edición número 23 y la más grande de la historia, con <strong class="text-warning">48 selecciones</strong> participantes. Por primera vez, tres países son anfitriones en un formato único que promete revolucionar el fútbol mundial.</p>
-        <div class="row mt-5 g-3">
-            <div class="col-md-3 col-6">
+<main class="page">
+    <div class="container py-4">
+        <div class="brandbar">
+            <a class="brand" href="#" aria-label="Inicio">
+                <span class="mark"><i class="fas fa-trophy"></i></span>
+                <span class="word">
+                    <strong>Mundial 2026</strong>
+                    <small>Equipos participantes</small>
+                </span>
+            </a>
+            <span class="top-chip"><i class="fas fa-database"></i><span>Datos via Supabase</span></span>
+        </div>
+
+        <!-- Hero Section - Contexto del Mundial -->
+        <section class="hero glass mt-3 text-center" aria-label="Contexto del Mundial">
+            <h1 class="display-4 mb-2">
+                El Mundial mas grande de la historia
+            </h1>
+            <p class="subtitle lead mb-3">🇺🇸 🇲🇽 🇨🇦 <strong>Estados Unidos · Mexico · Canada</strong> 🇨🇦 🇲🇽 🇺🇸</p>
+            <p class="subtitle mb-0">
+                48 selecciones. 104 partidos. 16 ciudades. Un formato que cambia la historia.
+                <span class="accent fw-bold">Sigue la lista en vivo.</span>
+            </p>
+
+            <div class="stats" aria-label="Estadisticas">
                 <div class="stats-card">
-                    <i class="fas fa-calendar-alt fa-2x text-warning"></i>
-                    <h5 class="mt-2 mb-0">Fechas</h5>
-                    <small>11 junio - 19 julio 2026</small>
+                    <i class="fas fa-calendar-alt fa-2x"></i>
+                    <h6 class="mt-2 mb-0 fw-bold">Fechas</h6>
+                    <small class="subtitle">11 junio - 19 julio 2026</small>
                 </div>
-            </div>
-            <div class="col-md-3 col-6">
                 <div class="stats-card">
-                    <i class="fas fa-map-marker-alt fa-2x text-warning"></i>
-                    <h5 class="mt-2 mb-0">Sedes</h5>
-                    <small>16 ciudades anfitrionas</small>
+                    <i class="fas fa-map-marker-alt fa-2x"></i>
+                    <h6 class="mt-2 mb-0 fw-bold">Sedes</h6>
+                    <small class="subtitle">16 ciudades anfitrionas</small>
                 </div>
-            </div>
-            <div class="col-md-3 col-6">
                 <div class="stats-card">
-                    <i class="fas fa-futbol fa-2x text-warning"></i>
-                    <h5 class="mt-2 mb-0">Partidos</h5>
-                    <small>104 encuentros</small>
+                    <i class="fas fa-futbol fa-2x"></i>
+                    <h6 class="mt-2 mb-0 fw-bold">Partidos</h6>
+                    <small class="subtitle">104 encuentros</small>
                 </div>
-            </div>
-            <div class="col-md-3 col-6">
                 <div class="stats-card">
-                    <i class="fas fa-users fa-2x text-warning"></i>
-                    <h5 class="mt-2 mb-0">Equipos</h5>
+                    <i class="fas fa-users fa-2x"></i>
+                    <h6 class="mt-2 mb-0 fw-bold">Equipos</h6>
                     <small id="total-equipos" class="fw-bold fs-5">Cargando...</small>
                 </div>
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Filtros por grupo -->
-    <div class="row mb-4">
-        <div class="col-12 text-center">
-            <h4 class="text-white mb-3"><i class="fas fa-filter me-2"></i>Filtrar por grupo</h4>
-            <div class="d-flex flex-wrap justify-content-center gap-2" id="filtros-grupo">
-                <button class="btn btn-outline-warning btn-filtro active" data-grupo="todos">🏆 Todos</button>
+        <!-- Filtros por grupo -->
+        <section class="filters glass mt-3" aria-label="Filtros">
+            <div class="text-center mb-2">
+                <h4><i class="fas fa-filter me-2"></i>Filtrar por grupo</h4>
+                <div class="subtitle mt-1">Explora rapidamente por grupos y revisa cuantas selecciones hay en cada uno.</div>
+            </div>
+            <div class="chip-row" id="filtros-grupo">
+                <button class="chip-btn is-active" data-grupo="todos" type="button">Todos <span class="count" id="count-todos">-</span></button>
                 <!-- Los botones de grupos se generarán dinámicamente -->
             </div>
-        </div>
-    </div>
+        </section>
 
-    <!-- Loading spinner -->
-    <div class="loading" id="loading">
-        <div class="spinner-border text-warning" role="status" style="width: 4rem; height: 4rem;">
-            <span class="visually-hidden">Cargando equipos...</span>
-        </div>
-        <p class="text-white mt-3 fs-5">Cargando información de los equipos del Mundial 2026...</p>
-    </div>
+        <!-- Loading skeleton -->
+        <section class="loading" id="loading" aria-label="Cargando">
+            <div class="row g-4 teams-grid" id="skeleton-container"></div>
+        </section>
 
-    <!-- Contenedor de equipos -->
-    <div class="row g-4" id="equipos-container">
-        <!-- Las tarjetas se insertarán dinámicamente -->
+        <!-- Contenedor de equipos -->
+        <section class="row g-4 teams-grid" id="equipos-container" aria-label="Listado de equipos">
+            <!-- Las tarjetas se insertarán dinámicamente -->
+        </section>
     </div>
-</div>
+</main>
 
 <footer class="footer">
-    <p class="mb-2"><i class="fas fa-database me-2"></i>Datos oficiales vía Supabase | Mundial 2026</p>
-    <small>Los equipos participantes se actualizan automáticamente según las clasificaciones oficiales de la FIFA</small>
+    <div class="panel">
+        <div class="mb-1"><i class="fas fa-globe-americas me-2" style="color: var(--gold)"></i><strong>Mundial 2026</strong></div>
+        <div class="subtitle">Los equipos se actualizan segun las clasificaciones oficiales de la FIFA.</div>
+    </div>
 </footer>
 
 <!-- Bootstrap JS Bundle -->
@@ -174,12 +475,31 @@
     let gruposUnicos = new Set();
     
     // Función asíncrona para consumir la API con fetch
-    async function obtenerEquipos() {
+    function renderSkeleton(count = 12) {
         const loadingDiv = document.getElementById('loading');
+        const skeletonContainer = document.getElementById('skeleton-container');
+        loadingDiv.style.display = 'block';
+        skeletonContainer.innerHTML = '';
+
+        for (let i = 0; i < count; i++) {
+            const col = document.createElement('div');
+            col.className = 'col-md-6 col-lg-4 col-xl-3';
+            col.innerHTML = '<div class="skeleton" aria-hidden="true"></div>';
+            skeletonContainer.appendChild(col);
+        }
+    }
+
+    function hideSkeleton() {
+        const loadingDiv = document.getElementById('loading');
+        loadingDiv.style.display = 'none';
+    }
+
+    // Función asíncrona para consumir la API con fetch
+    async function obtenerEquipos() {
         const container = document.getElementById('equipos-container');
         
         try {
-            loadingDiv.style.display = 'block';
+            renderSkeleton(12);
             container.innerHTML = '';
             
             // Realizar petición fetch con headers de autorización
@@ -213,14 +533,15 @@
             
             // Actualizar contador de equipos
             document.getElementById('total-equipos').textContent = equipos.length;
+            document.getElementById('count-todos').textContent = equipos.length;
             
             // Ocultar loading y mostrar equipos
-            loadingDiv.style.display = 'none';
+            hideSkeleton();
             mostrarEquipos(equipos);
             
         } catch (error) {
             console.error('Error detallado:', error);
-            loadingDiv.style.display = 'none';
+            hideSkeleton();
             container.innerHTML = `
                 <div class="col-12">
                     <div class="alert alert-danger text-center shadow-lg" role="alert">
@@ -246,13 +567,14 @@
         const gruposOrdenados = Array.from(gruposUnicos).sort();
         
         // Limpiar excepto el botón "Todos"
-        filtrosContainer.innerHTML = '<button class="btn btn-outline-warning btn-filtro active" data-grupo="todos">🏆 Todos</button>';
+        filtrosContainer.innerHTML = '<button class="chip-btn is-active" data-grupo="todos" type="button">Todos <span class="count" id="count-todos">-</span></button>';
         
         gruposOrdenados.forEach(grupo => {
             const btn = document.createElement('button');
-            btn.className = 'btn btn-outline-warning btn-filtro';
+            btn.className = 'chip-btn';
             btn.setAttribute('data-grupo', grupo);
-            btn.innerHTML = `Grupo ${grupo}`;
+            const count = todosEquipos.filter(e => e.grupo && e.grupo.toUpperCase() === grupo.toUpperCase()).length;
+            btn.innerHTML = `Grupo ${grupo} <span class="count">${count}</span>`;
             filtrosContainer.appendChild(btn);
         });
         
@@ -286,31 +608,31 @@
             const card = document.createElement('div');
             card.className = 'col-md-6 col-lg-4 col-xl-3';
             card.innerHTML = `
-                <div class="card card-equipo h-100 bg-dark text-white border-0 shadow-lg">
-                    <div class="card-body">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h5 class="card-title fw-bold fs-4 mb-0">
-                                <i class="fas fa-futbol text-warning me-2"></i>
-                                ${nombreEquipo}
-                            </h5>
+                <div class="team-card">
+                    <div class="p-3 position-relative">
+                        <div class="d-flex justify-content-between align-items-start gap-2">
+                            <div>
+                                <div class="meta"><i class="fas fa-ticket-alt me-2" style="color: var(--gold)"></i>Clasificado al Mundial 2026</div>
+                                <div class="team-title fs-4 mt-1">
+                                    ${nombreEquipo}
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <span class="${grupoClass} grupo-badge"><i class="fas fa-users"></i>Grupo ${grupo}</span>
+                            </div>
                         </div>
-                        <div class="mt-3">
-                            <span class="badge ${grupoClass} grupo-badge">
-                                <i class="fas fa-users me-1"></i> Grupo ${grupo}
-                            </span>
+
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="meta"><i class="far fa-id-card me-2"></i>ID ${equipo.id}</div>
+                            <div class="meta"><i class="fas fa-globe-americas me-2" style="color: var(--gold)"></i>2026</div>
                         </div>
-                        <hr class="bg-secondary">
-                        <small class="text-secondary">
-                            <i class="far fa-id-card me-1"></i>ID: ${equipo.id}
-                        </small>
-                    </div>
-                    <div class="card-footer bg-transparent border-secondary">
-                        <i class="fas fa-globe-americas text-warning me-1"></i>
-                        <span class="small">Clasificado al Mundial 2026</span>
-                        <i class="fas fa-ticket-alt text-warning ms-2"></i>
                     </div>
                 </div>
             `;
+
+            // Stagger animation
+            const inner = card.querySelector('.team-card');
+            if (inner) inner.style.setProperty('--i', String(container.children.length));
             container.appendChild(card);
         });
     }
@@ -333,8 +655,8 @@
         botones.forEach(boton => {
             boton.addEventListener('click', () => {
                 // Actualizar estilo activo
-                botones.forEach(btn => btn.classList.remove('active'));
-                boton.classList.add('active');
+                botones.forEach(btn => btn.classList.remove('is-active'));
+                boton.classList.add('is-active');
                 
                 // Filtrar equipos
                 const grupo = boton.getAttribute('data-grupo');
